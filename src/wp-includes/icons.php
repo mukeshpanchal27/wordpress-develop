@@ -115,9 +115,14 @@ function _wp_register_default_icon_collections() {
  * Registers the default core and core-admin icons from the manifest.
  *
  * @since 7.1.0
+ * @since 7.3.0 Added the `$registry` parameter.
  * @access private
+ *
+ * @param WP_Icons_Registry|null $registry Optional. Registry to add the icons to.
+ *                                         Default is the main registry instance.
  */
-function _wp_register_default_icons() {
+function _wp_register_default_icons( $registry = null ) {
+	$registry      ??= WP_Icons_Registry::get_instance();
 	$icons_directory = ABSPATH . WPINC . '/images/icon-library/';
 	$manifest_path   = ABSPATH . WPINC . '/assets/icon-library-manifest.php';
 
@@ -180,7 +185,7 @@ function _wp_register_default_icons() {
 		}
 
 		foreach ( $icon_data['collections'] as $collection_slug ) {
-			wp_register_icon( $collection_slug . '/' . $icon_name, $icon_args );
+			$registry->register( $collection_slug . '/' . $icon_name, $icon_args );
 		}
 	}
 }
