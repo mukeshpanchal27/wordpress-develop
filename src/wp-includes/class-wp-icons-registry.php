@@ -47,6 +47,14 @@ class WP_Icons_Registry {
 	protected $dashicon_replacements = null;
 
 	/**
+	 * Whether the default icons have been registered.
+	 *
+	 * @since 7.3.0
+	 * @var bool
+	 */
+	private $default_icons_registered = false;
+
+	/**
 	 * Constructor.
 	 *
 	 * WP_Icons_Registry is a singleton class, so keep this protected.
@@ -58,6 +66,24 @@ class WP_Icons_Registry {
 	 * @since 7.0.0
 	 */
 	protected function __construct() {}
+
+	/**
+	 * Registers the default icons the first time the registry is used.
+	 *
+	 * The core icon library has over 200 icons, and most front-end requests use none of
+	 * them. Registering them on first use, rather than on every `init`, avoids that cost.
+	 * They are only registered once the default icon collections exist.
+	 *
+	 * @since 7.3.0
+	 */
+	private function maybe_register_default_icons() {
+		if ( $this->default_icons_registered || ! WP_Icon_Collections_Registry::get_instance()->is_registered( 'core' ) ) {
+			return;
+		}
+
+		$this->default_icons_registered = true;
+		_wp_register_default_icons( $this );
+	}
 
 	/**
 	 * Registers an icon.
@@ -84,6 +110,8 @@ class WP_Icons_Registry {
 	 * @phpstan-param lowercase-string&non-falsy-string $icon_name
 	 */
 	public function register( $icon_name, $icon_properties ) {
+		$this->maybe_register_default_icons();
+
 		if ( ! isset( $icon_name ) || ! is_string( $icon_name ) ) {
 			_doing_it_wrong(
 				__METHOD__,
@@ -253,6 +281,8 @@ class WP_Icons_Registry {
 	 * @return bool True if the icon was unregistered successfully, false otherwise.
 	 */
 	public function unregister( $icon_name ) {
+		$this->maybe_register_default_icons();
+
 		if ( ! $this->is_registered( $icon_name ) ) {
 			_doing_it_wrong(
 				__METHOD__,
@@ -497,6 +527,8 @@ class WP_Icons_Registry {
 	 * @return array[] Array of arrays containing the registered icon properties.
 	 */
 	public function get_registered_icons( $search = '' ) {
+		$this->maybe_register_default_icons();
+
 		$icons = array();
 
 		foreach ( $this->registered_icons as $icon ) {
@@ -520,6 +552,8 @@ class WP_Icons_Registry {
 	 * @return bool True if the icon is registered, false otherwise.
 	 */
 	public function is_registered( $icon_name ) {
+		$this->maybe_register_default_icons();
+
 		return isset( $this->registered_icons[ $icon_name ] );
 	}
 
