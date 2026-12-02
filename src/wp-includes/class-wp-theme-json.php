@@ -1906,20 +1906,14 @@ class WP_Theme_JSON {
 	 *
 	 *     {
 	 *       'core/paragraph': {
-	 *         'selector': 'p',
-	 *         'elements': {
-	 *           'link' => 'link selector',
-	 *           'etc'  => 'element selector'
-	 *         }
+	 *         'selector': 'p'
 	 *       },
 	 *       'core/heading': {
-	 *         'selector': 'h1',
-	 *         'elements': {}
+	 *         'selector': 'h1'
 	 *       },
 	 *       'core/image': {
 	 *         'selector': '.wp-block-image',
-	 *         'duotone': 'img',
-	 *         'elements': {}
+	 *         'duotone': 'img'
 	 *       }
 	 *     }
 	 *
@@ -1928,6 +1922,7 @@ class WP_Theme_JSON {
 	 * @since 6.1.0 Added `features` key with block support feature level selectors.
 	 * @since 6.3.0 Refactored and stabilized selectors API.
 	 * @since 6.6.0 Updated to include block style variations from the block styles registry.
+	 * @since 7.3.0 Removed the `elements` key. Element selectors are built in get_block_nodes().
 	 *
 	 * @return array Block metadata.
 	 */
@@ -1964,10 +1959,11 @@ class WP_Theme_JSON {
 			static::$blocks_metadata[ $block_name ]['selector']  = $root_selector;
 			static::$blocks_metadata[ $block_name ]['selectors'] = static::get_block_selectors( $block_type, $root_selector );
 
-			$elements = static::get_block_element_selectors( $root_selector );
-			if ( ! empty( $elements ) ) {
-				static::$blocks_metadata[ $block_name ]['elements'] = $elements;
-			}
+			/*
+			 * Element selectors are not stored here. They are built in get_block_nodes(), and only
+			 * for the blocks that theme.json styles, since storing them for every registered block
+			 * costs memory on every request.
+			 */
 
 			// The block may or may not have a duotone selector.
 			$duotone_selector = wp_get_block_css_selector( $block_type, 'filter.duotone' );
@@ -3747,7 +3743,8 @@ class WP_Theme_JSON {
 		}
 
 		foreach ( $theme_json['styles']['blocks'] as $name => $node ) {
-			$node_path = array( 'styles', 'blocks', $name );
+			$node_path         = array( 'styles', 'blocks', $name );
+			$element_selectors = array();
 			if ( $include_node_paths_only ) {
 				$variation_paths = array();
 				if ( $include_variations && isset( $node['variations'] ) ) {
@@ -3768,6 +3765,12 @@ class WP_Theme_JSON {
 				$selector = null;
 				if ( isset( $selectors[ $name ]['selector'] ) ) {
 					$selector = $selectors[ $name ]['selector'];
+				}
+
+				if ( isset( $selectors[ $name ]['elements'] ) ) {
+					$element_selectors = $selectors[ $name ]['elements'];
+				} elseif ( null !== $selector ) {
+					$element_selectors = static::get_block_element_selectors( $selector );
 				}
 
 				$duotone_selector = null;
@@ -3797,7 +3800,7 @@ class WP_Theme_JSON {
 					'path'       => $node_path,
 					'selector'   => $selector,
 					'selectors'  => $feature_selectors,
-					'elements'   => $selectors[ $name ]['elements'] ?? array(),
+					'elements'   => $element_selectors,
 					'duotone'    => $duotone_selector,
 					'variations' => $variation_selectors,
 					'css'        => $selector,
@@ -3814,7 +3817,7 @@ class WP_Theme_JSON {
 							'media_query' => $responsive_media_queries[ $breakpoint ],
 							'selector'    => $selector,
 							'selectors'   => $feature_selectors,
-							'elements'    => $selectors[ $name ]['elements'] ?? array(),
+							'elements'    => $element_selectors,
 							'variations'  => $variation_selectors,
 							'css'         => $selector,
 						);
@@ -3861,7 +3864,7 @@ class WP_Theme_JSON {
 								'path'       => array( 'styles', 'blocks', $name, $pseudo_selector ),
 								'selector'   => static::append_to_selector( $selector, $pseudo_selector ),
 								'selectors'  => $pseudo_feature_selectors,
-								'elements'   => $selectors[ $name ]['elements'] ?? array(),
+								'elements'   => $element_selectors,
 								'duotone'    => $duotone_selector,
 								'variations' => $variation_selectors,
 								'css'        => static::append_to_selector( $selector, $pseudo_selector ),
@@ -3879,7 +3882,7 @@ class WP_Theme_JSON {
 									'media_query' => $responsive_media_queries[ $breakpoint ],
 									'selector'    => static::append_to_selector( $selector, $pseudo_selector ),
 									'selectors'   => $pseudo_feature_selectors,
-									'elements'    => $selectors[ $name ]['elements'] ?? array(),
+									'elements'    => $element_selectors,
 									'variations'  => $variation_selectors,
 									'css'         => static::append_to_selector( $selector, $pseudo_selector ),
 								);
@@ -3901,7 +3904,7 @@ class WP_Theme_JSON {
 								'path'       => array( 'styles', 'blocks', $name, $custom_state ),
 								'selector'   => $custom_css_selector,
 								'selectors'  => $feature_selectors,
-								'elements'   => $selectors[ $name ]['elements'] ?? array(),
+								'elements'   => $element_selectors,
 								'duotone'    => $duotone_selector,
 								'variations' => $variation_selectors,
 								'css'        => $custom_css_selector,
@@ -3917,7 +3920,7 @@ class WP_Theme_JSON {
 											'path'       => array( 'styles', 'blocks', $name, $custom_state, $pseudo ),
 											'selector'   => $compound_css_selector,
 											'selectors'  => $feature_selectors,
-											'elements'   => $selectors[ $name ]['elements'] ?? array(),
+											'elements'   => $element_selectors,
 											'duotone'    => $duotone_selector,
 											'variations' => $variation_selectors,
 											'css'        => $compound_css_selector,
@@ -3956,11 +3959,11 @@ class WP_Theme_JSON {
 						continue;
 					}
 
-					if ( ! isset( $selectors[ $name ]['elements'][ $element ] ) ) {
+					if ( ! isset( $element_selectors[ $element ] ) ) {
 						continue;
 					}
 
-					$element_selector = $selectors[ $name ]['elements'][ $element ];
+					$element_selector = $element_selectors[ $element ];
 
 					if ( isset( $block_node['elements'][ $element ] ) ) {
 						$nodes[] = array(
