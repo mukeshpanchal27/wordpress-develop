@@ -481,7 +481,7 @@ if ( ! function_exists( 'ipsum_get_design_guide_schema' ) ) :
 						'customized'  => array(
 							'type'        => 'boolean',
 							'title'       => __( 'Customized', 'ipsum' ),
-							'description' => __( 'Whether the template has a saved customization on this site.', 'ipsum' ),
+							'description' => __( 'Whether the template is one of the theme\'s templates with a saved customization on this site. False for templates created on the site.', 'ipsum' ),
 						),
 						'postTypes'   => array_merge(
 							$strings,
@@ -836,8 +836,9 @@ if ( ! function_exists( 'ipsum_get_design_guide' ) ) :
 				} else {
 					$item['area'] = $template->area;
 				}
-				$item['pattern']    = ipsum_get_design_guide_pattern_slug( $template->content );
-				$item['customized'] = 'custom' === $template->source;
+				$item['pattern'] = ipsum_get_design_guide_pattern_slug( $template->content );
+				// A template created on the site is also stored as `custom`, but it has no theme file to customize.
+				$item['customized'] = 'custom' === $template->source && ! empty( $template->has_theme_file );
 				if ( ! empty( $template->post_types ) ) {
 					$item['postTypes'] = $template->post_types;
 				}
