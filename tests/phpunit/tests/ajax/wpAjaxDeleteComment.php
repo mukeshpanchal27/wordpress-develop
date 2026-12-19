@@ -182,7 +182,7 @@ class Tests_Ajax_wpAjaxDeleteComment extends WP_Ajax_UnitTestCase {
 	/**
 	 * Tests with a bad ID.
 	 *
-	 * Expects test to fail.
+	 * Expects the request to fail.
 	 *
 	 * @param WP_Comment $comment Comment object.
 	 * @param string     $action  Action: 'trash', 'untrash', etc.
@@ -192,7 +192,7 @@ class Tests_Ajax_wpAjaxDeleteComment extends WP_Ajax_UnitTestCase {
 		// Reset request.
 		$this->_clear_post_action();
 
-		// Become a subscriber.
+		// Become an administrator.
 		$this->_setRole( 'administrator' );
 
 		// Set up the $_POST request.
@@ -301,21 +301,21 @@ class Tests_Ajax_wpAjaxDeleteComment extends WP_Ajax_UnitTestCase {
 	}
 
 	/**
-	 * Deletes a comment with no ID.
+	 * Tests each action with a comment ID that does not exist.
 	 *
-	 * @covers ::_wp_ajax_delete_comment_response
+	 * @ticket 66757
 	 */
 	public function test_ajax_trash_comment_no_id() {
 		// Test trash/untrash.
-		$this->_test_as_admin( self::$comments[0], 'trash' );
-		$this->_test_as_admin( self::$comments[0], 'untrash' );
+		$this->_test_with_bad_id( self::$comments[0], 'trash' );
+		$this->_test_with_bad_id( self::$comments[0], 'untrash' );
 
 		// Test spam/unspam.
-		$this->_test_as_admin( self::$comments[1], 'spam' );
-		$this->_test_as_admin( self::$comments[1], 'unspam' );
+		$this->_test_with_bad_id( self::$comments[1], 'spam' );
+		$this->_test_with_bad_id( self::$comments[1], 'unspam' );
 
 		// Test delete.
-		$this->_test_as_admin( self::$comments[2], 'delete' );
+		$this->_test_with_bad_id( self::$comments[2], 'delete' );
 	}
 
 	/**
