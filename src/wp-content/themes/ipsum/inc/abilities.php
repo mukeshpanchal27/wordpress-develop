@@ -560,22 +560,26 @@ endif;
 
 if ( ! function_exists( 'ipsum_get_design_guide_presets' ) ) :
 	/**
-	 * Lists the theme's presets of one kind, followed by any the site adds.
+	 * Lists the presets of one kind: core's defaults when they are turned on,
+	 * then the theme's, then any the site adds.
 	 *
 	 * @since Ipsum 1.0
 	 *
-	 * @param mixed    $presets The presets from the global settings, keyed by origin.
-	 *                          Anything other than an array gives an empty list.
-	 * @param string[] $keys    The preset properties to keep.
+	 * @param mixed    $presets         The presets from the global settings, keyed by origin.
+	 *                                  Anything other than an array gives an empty list.
+	 * @param string[] $keys            The preset properties to keep.
+	 * @param bool     $include_default Optional. Whether to include core's default presets,
+	 *                                  as the matching `default*` setting allows. Default false.
 	 * @return array<int, array<string, mixed>> The presets, with only the given properties. Empty when
 	 *                                          `$presets` isn't an array.
 	 */
-	function ipsum_get_design_guide_presets( $presets, $keys ) {
+	function ipsum_get_design_guide_presets( $presets, $keys, $include_default = false ) {
 		$items = array();
 		if ( ! is_array( $presets ) ) {
 			return $items;
 		}
-		foreach ( array( 'theme', 'custom' ) as $origin ) {
+		$origins = $include_default ? array( 'default', 'theme', 'custom' ) : array( 'theme', 'custom' );
+		foreach ( $origins as $origin ) {
 			if ( ! isset( $presets[ $origin ] ) || ! is_array( $presets[ $origin ] ) ) {
 				continue;
 			}
@@ -688,7 +692,7 @@ if ( ! function_exists( 'ipsum_get_design_guide' ) ) :
 		if ( isset( $sections['colors'] ) ) {
 			$roles           = ipsum_get_color_roles();
 			$guide['colors'] = array();
-			foreach ( ipsum_get_design_guide_presets( $settings['color']['palette'] ?? array(), array( 'slug', 'name', 'color' ) ) as $color ) {
+			foreach ( ipsum_get_design_guide_presets( $settings['color']['palette'] ?? array(), array( 'slug', 'name', 'color' ), ! empty( $settings['color']['defaultPalette'] ) ) as $color ) {
 				if ( isset( $color['slug'] ) && is_string( $color['slug'] ) && isset( $roles[ $color['slug'] ] ) ) {
 					$color['role'] = $roles[ $color['slug'] ];
 				}
@@ -697,11 +701,11 @@ if ( ! function_exists( 'ipsum_get_design_guide' ) ) :
 		}
 
 		if ( isset( $sections['gradients'] ) ) {
-			$guide['gradients'] = ipsum_get_design_guide_presets( $settings['color']['gradients'] ?? array(), array( 'slug', 'name', 'gradient' ) );
+			$guide['gradients'] = ipsum_get_design_guide_presets( $settings['color']['gradients'] ?? array(), array( 'slug', 'name', 'gradient' ), ! empty( $settings['color']['defaultGradients'] ) );
 		}
 
 		if ( isset( $sections['duotone'] ) ) {
-			$guide['duotone'] = ipsum_get_design_guide_presets( $settings['color']['duotone'] ?? array(), array( 'slug', 'name', 'colors' ) );
+			$guide['duotone'] = ipsum_get_design_guide_presets( $settings['color']['duotone'] ?? array(), array( 'slug', 'name', 'colors' ), ! empty( $settings['color']['defaultDuotone'] ) );
 		}
 
 		if ( isset( $sections['typography'] ) ) {
@@ -719,12 +723,12 @@ if ( ! function_exists( 'ipsum_get_design_guide' ) ) :
 				'headingFont'  => ipsum_get_design_guide_font_slug( $styles['elements']['heading']['typography']['fontFamily'] ?? '' ) ?? $body_font,
 				'blockFonts'   => $block_fonts,
 				'fontFamilies' => ipsum_get_design_guide_presets( $settings['typography']['fontFamilies'] ?? array(), array( 'slug', 'name', 'fontFamily' ) ),
-				'fontSizes'    => ipsum_get_design_guide_presets( $settings['typography']['fontSizes'] ?? array(), array( 'slug', 'name', 'size' ) ),
+				'fontSizes'    => ipsum_get_design_guide_presets( $settings['typography']['fontSizes'] ?? array(), array( 'slug', 'name', 'size' ), ! empty( $settings['typography']['defaultFontSizes'] ) ),
 			);
 		}
 
 		if ( isset( $sections['spacing'] ) ) {
-			$guide['spacing'] = ipsum_get_design_guide_presets( $settings['spacing']['spacingSizes'] ?? array(), array( 'slug', 'name', 'size' ) );
+			$guide['spacing'] = ipsum_get_design_guide_presets( $settings['spacing']['spacingSizes'] ?? array(), array( 'slug', 'name', 'size' ), ! empty( $settings['spacing']['defaultSpacingSizes'] ) );
 		}
 
 		if ( isset( $sections['layout'] ) ) {
