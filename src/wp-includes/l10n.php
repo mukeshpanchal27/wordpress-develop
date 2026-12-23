@@ -2163,26 +2163,34 @@ function translate_settings_using_i18n_schema( $i18n_schema, $settings, $textdom
 	if ( is_string( $i18n_schema ) && is_string( $settings ) ) {
 		return translate_with_gettext_context( $settings, $i18n_schema, $textdomain );
 	}
+	/*
+	 * Arrays are updated in place, and only where a value changes. An unchanged array then
+	 * keeps sharing its memory with the input, so an untranslated site copies nothing.
+	 */
 	if ( is_array( $i18n_schema ) && is_array( $settings ) ) {
-		$translated_settings = array();
-		foreach ( $settings as $value ) {
-			$translated_settings[] = translate_settings_using_i18n_schema( $i18n_schema[0], $value, $textdomain );
-		}
-		return $translated_settings;
-	}
-	if ( is_object( $i18n_schema ) && is_array( $settings ) ) {
-		$group_key           = '*';
-		$translated_settings = array();
 		foreach ( $settings as $key => $value ) {
-			if ( isset( $i18n_schema->$key ) ) {
-				$translated_settings[ $key ] = translate_settings_using_i18n_schema( $i18n_schema->$key, $value, $textdomain );
-			} elseif ( isset( $i18n_schema->$group_key ) ) {
-				$translated_settings[ $key ] = translate_settings_using_i18n_schema( $i18n_schema->$group_key, $value, $textdomain );
-			} else {
-				$translated_settings[ $key ] = $value;
+			$translated_value = translate_settings_using_i18n_schema( $i18n_schema[0], $value, $textdomain );
+			if ( $translated_value !== $value ) {
+				$settings[ $key ] = $translated_value;
 			}
 		}
-		return $translated_settings;
+		return array_is_list( $settings ) ? $settings : array_values( $settings );
+	}
+	if ( is_object( $i18n_schema ) && is_array( $settings ) ) {
+		$group_key = '*';
+		foreach ( $settings as $key => $value ) {
+			if ( isset( $i18n_schema->$key ) ) {
+				$translated_value = translate_settings_using_i18n_schema( $i18n_schema->$key, $value, $textdomain );
+			} elseif ( isset( $i18n_schema->$group_key ) ) {
+				$translated_value = translate_settings_using_i18n_schema( $i18n_schema->$group_key, $value, $textdomain );
+			} else {
+				continue;
+			}
+			if ( $translated_value !== $value ) {
+				$settings[ $key ] = $translated_value;
+			}
+		}
+		return $settings;
 	}
 	return $settings;
 }
