@@ -37,6 +37,13 @@ class Icons_WpIconsRegistry_Test extends WP_UnitTestCase {
 		$this->set_registry_instance( null );
 		$this->registry = WP_Icons_Registry::get_instance();
 
+		// Start each test from an empty registry, without the lazily registered default icons.
+		$default_icons_registered = new ReflectionProperty( WP_Icons_Registry::class, 'default_icons_registered' );
+		if ( PHP_VERSION_ID < 80100 ) {
+			$default_icons_registered->setAccessible( true );
+		}
+		$default_icons_registered->setValue( $this->registry, true );
+
 		$collections = WP_Icon_Collections_Registry::get_instance();
 		if ( ! $collections->is_registered( 'test-collection' ) ) {
 			$collections->register( 'test-collection', array( 'label' => 'Test Plugin' ) );
