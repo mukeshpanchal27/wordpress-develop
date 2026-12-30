@@ -89,11 +89,6 @@ parameters:
 			count: 1
 			path: ../../../src/wp-includes/class-wp-query.php
 		-
-			message: '#^Static property WP_Theme\:\:\$persistently_cache \(bool\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: ../../../src/wp-includes/class-wp-theme.php
-		-
 			message: '#^Static property WP_User\:\:\$back_compat_keys \(array\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
 			count: 1

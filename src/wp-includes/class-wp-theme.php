@@ -258,9 +258,10 @@ final class WP_Theme implements ArrayAccess {
 	 * Flag for whether the themes cache bucket should be persistently cached.
 	 *
 	 * Default is false. Can be set with the {@see 'wp_cache_themes_persistently'} filter.
+	 * Null until the first theme object is created.
 	 *
 	 * @since 3.4.0
-	 * @var bool
+	 * @var bool|null
 	 */
 	private static $persistently_cache;
 
