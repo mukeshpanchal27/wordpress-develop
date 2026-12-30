@@ -209,23 +209,31 @@ final class WP_Customize_Manager {
 	/**
 	 * Unsanitized values for Customize Settings parsed from $_POST['customized'].
 	 *
-	 * @var array
+	 * Null until the values are first parsed in WP_Customize_Manager::unsanitized_post_values().
+	 *
+	 * @var array|null
 	 */
 	private $_post_values;
 
 	/**
 	 * Changeset UUID.
 	 *
+	 * False when the manager is created with `changeset_uuid` set to false, until
+	 * WP_Customize_Manager::establish_loaded_changeset() picks one.
+	 *
 	 * @since 4.7.0
-	 * @var string
+	 * @var string|false
 	 */
 	private $_changeset_uuid;
 
 	/**
 	 * Changeset post ID.
 	 *
+	 * Null until it is first looked up in WP_Customize_Manager::changeset_post_id(),
+	 * and false if there is no changeset post yet.
+	 *
 	 * @since 4.7.0
-	 * @var int|false
+	 * @var int|false|null
 	 */
 	private $_changeset_post_id;
 
@@ -531,7 +539,7 @@ final class WP_Customize_Manager {
 		}
 
 		// If a changeset was provided is invalid.
-		if ( isset( $this->_changeset_uuid ) && false !== $this->_changeset_uuid && ! wp_is_uuid( $this->_changeset_uuid ) ) {
+		if ( false !== $this->_changeset_uuid && ! wp_is_uuid( $this->_changeset_uuid ) ) {
 			$this->wp_die( -1, __( 'Invalid changeset UUID' ) );
 		}
 
