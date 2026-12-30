@@ -84,11 +84,6 @@ parameters:
 			count: 1
 			path: ../../../src/wp-includes/class-wp-customize-control.php
 		-
-			message: '#^Property WP_Customize_Setting\:\:\$_previewed_blog_id \(int\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 2
-			path: ../../../src/wp-includes/class-wp-customize-setting.php
-		-
 			message: '#^Property WP_Customize_Widgets\:\:\$selective_refreshable_widgets \(array\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
 			count: 1
