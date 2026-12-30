@@ -98,8 +98,3 @@ parameters:
 			identifier: isset.property
 			count: 1
 			path: ../../../src/wp-includes/nav-menu.php
-		-
-			message: '#^Property WP_Term\:\:\$term_id \(int\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 2
-			path: ../../../src/wp-includes/nav-menu.php
