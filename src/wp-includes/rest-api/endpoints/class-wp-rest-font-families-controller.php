@@ -566,8 +566,8 @@ class WP_REST_Font_Families_Controller extends WP_REST_Posts_Controller {
 
 		// Default to empty strings if the settings are missing.
 		return array(
-			'name'       => isset( $post->post_title ) && $post->post_title ? $post->post_title : '',
-			'slug'       => isset( $post->post_name ) && $post->post_name ? $post->post_name : '',
+			'name'       => $post->post_title ? $post->post_title : '',
+			'slug'       => $post->post_name ? $post->post_name : '',
 			'fontFamily' => isset( $settings_json['fontFamily'] ) && $settings_json['fontFamily'] ? $settings_json['fontFamily'] : '',
 			'preview'    => isset( $settings_json['preview'] ) && $settings_json['preview'] ? $settings_json['preview'] : '',
 		);

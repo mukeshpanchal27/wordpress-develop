@@ -84,11 +84,6 @@ parameters:
 			count: 1
 			path: ../../../src/wp-includes/customize/class-wp-customize-partial.php
 		-
-			message: '#^Property WP_Post\:\:\$post_status \(string\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: ../../../src/wp-includes/link-template.php
-		-
 			message: '#^Property WP_Object_Cache\:\:\$cache \(array\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
 			count: 1
@@ -108,13 +103,3 @@ parameters:
 			identifier: isset.property
 			count: 2
 			path: ../../../src/wp-includes/nav-menu.php
-		-
-			message: '#^Property WP_Post\:\:\$post_name \(string\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: ../../../src/wp-includes/rest-api/endpoints/class-wp-rest-font-families-controller.php
-		-
-			message: '#^Property WP_Post\:\:\$post_title \(string\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: ../../../src/wp-includes/rest-api/endpoints/class-wp-rest-font-families-controller.php
