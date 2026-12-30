@@ -47,8 +47,10 @@ class WP_Widget {
 	/**
 	 * Alt option name for this widget type.
 	 *
+	 * Null unless a subclass sets it, to read the settings from a legacy option.
+	 *
 	 * @since 2.8.0
-	 * @var string
+	 * @var string|null
 	 */
 	public $alt_option_name;
 
