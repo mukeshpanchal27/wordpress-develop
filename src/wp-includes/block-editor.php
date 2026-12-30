@@ -353,7 +353,7 @@ function _wp_get_iframed_editor_assets() {
 	 * contains editor-only styling for blocks (editor content).
 	 */
 	foreach ( $block_registry->get_all_registered() as $block_type ) {
-		if ( isset( $block_type->editor_style_handles ) && is_array( $block_type->editor_style_handles ) ) {
+		if ( is_array( $block_type->editor_style_handles ) ) {
 			foreach ( $block_type->editor_style_handles as $style_handle ) {
 				wp_enqueue_style( $style_handle );
 			}

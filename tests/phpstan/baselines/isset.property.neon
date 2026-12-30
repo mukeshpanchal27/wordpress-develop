@@ -69,11 +69,6 @@ parameters:
 			count: 1
 			path: ../../../src/wp-content/themes/twentytwelve/functions.php
 		-
-			message: '#^Property WP_Block_Type\:\:\$editor_style_handles \(array\<string\>\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: ../../../src/wp-includes/block-editor.php
-		-
 			message: '#^Property WP_Customize_Control\:\:\$settings \(array\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
 			count: 1
