@@ -29,11 +29,6 @@ parameters:
 			count: 1
 			path: ../../../src/wp-admin/includes/class-walker-nav-menu-edit.php
 		-
-			message: '#^Property WP_Screen\:\:\$post_type \(string\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: ../../../src/wp-admin/includes/class-wp-screen.php
-		-
 			message: '#^Property WP_Site\:\:\$domain \(string\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
 			count: 1
