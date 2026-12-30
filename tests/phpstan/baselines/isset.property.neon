@@ -29,11 +29,6 @@ parameters:
 			count: 1
 			path: ../../../src/wp-admin/includes/class-walker-nav-menu-edit.php
 		-
-			message: '#^Property WP_Site\:\:\$domain \(string\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: ../../../src/wp-admin/my-sites.php
-		-
 			message: '#^Property WP_Customize_Manager\:\:\$selective_refresh \(WP_Customize_Selective_Refresh\) in isset\(\) is not nullable\.$#'
 			identifier: isset.property
 			count: 1
@@ -123,8 +118,3 @@ parameters:
 			identifier: isset.property
 			count: 1
 			path: ../../../src/wp-includes/rest-api/endpoints/class-wp-rest-font-families-controller.php
-		-
-			message: '#^Property WP_Site\:\:\$domain \(string\) in isset\(\) is not nullable\.$#'
-			identifier: isset.property
-			count: 1
-			path: ../../../src/wp-includes/user.php
