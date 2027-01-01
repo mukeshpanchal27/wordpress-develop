@@ -139,6 +139,28 @@ class User_WpListAuthors_Test extends WP_UnitTestCase {
 	}
 
 	/**
+	 * Tests that the post count is formatted for the locale.
+	 *
+	 * @ticket XXXXX
+	 */
+	public function test_wp_list_authors_optioncount_is_formatted_for_the_locale() {
+		// Report a large count without creating that many posts.
+		$filter = static function () {
+			return array( self::$user_ids[1] => 1234 );
+		};
+		add_filter( 'pre_wp_list_authors_post_counts_query', $filter );
+
+		$actual = wp_list_authors(
+			array(
+				'echo'        => false,
+				'optioncount' => true,
+			)
+		);
+
+		$this->assertSame( '<li><a href="' . self::$user_urls[1] . '">bob</a> (1,234)</li>', $actual );
+	}
+
+	/**
 	 * Ensures the 'optioncount' parameter does not throw an error when there are authors without posts.
 	 *
 	 * @ticket 57011
