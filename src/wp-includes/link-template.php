@@ -354,7 +354,7 @@ function get_post_permalink( $post = 0, $leavename = false, $sample = false ) {
 		}
 		$post_link = home_url( user_trailingslashit( $post_link ) );
 	} else {
-		if ( $post_type->query_var && ( isset( $post->post_status ) && ! $force_plain_link ) ) {
+		if ( $post_type->query_var && ! $force_plain_link ) {
 			$post_link = add_query_arg( $post_type->query_var, $slug, '' );
 		} else {
 			$post_link = add_query_arg(

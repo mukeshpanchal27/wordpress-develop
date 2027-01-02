@@ -327,7 +327,6 @@ function wp_update_nav_menu_object( $menu_id = 0, $menu_data = array() ) {
 	if (
 		$_possible_existing &&
 		! is_wp_error( $_possible_existing ) &&
-		isset( $_possible_existing->term_id ) &&
 		$_possible_existing->term_id !== $menu_id
 	) {
 		return new WP_Error(
@@ -372,10 +371,6 @@ function wp_update_nav_menu_object( $menu_id = 0, $menu_data = array() ) {
 		do_action( 'wp_create_nav_menu', $_menu['term_id'], $menu_data );
 
 		return (int) $_menu['term_id'];
-	}
-
-	if ( ! isset( $_menu->term_id ) ) {
-		return 0;
 	}
 
 	$menu_id = (int) $_menu->term_id;

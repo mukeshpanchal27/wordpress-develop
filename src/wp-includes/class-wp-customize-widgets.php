@@ -74,8 +74,10 @@ final class WP_Customize_Widgets {
 	/**
 	 * Mapping of widget ID base to whether it supports selective refresh.
 	 *
+	 * Null until it is first built in WP_Customize_Widgets::get_selective_refreshable_widgets().
+	 *
 	 * @since 4.5.0
-	 * @var array
+	 * @var array<string, bool>|null
 	 */
 	protected $selective_refreshable_widgets;
 

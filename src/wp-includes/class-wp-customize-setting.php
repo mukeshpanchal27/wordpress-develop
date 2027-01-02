@@ -310,8 +310,10 @@ class WP_Customize_Setting {
 	/**
 	 * The ID for the current site when the preview() method was called.
 	 *
+	 * Null until the setting is previewed.
+	 *
 	 * @since 4.2.0
-	 * @var int
+	 * @var int|null
 	 */
 	protected $_previewed_blog_id;
 

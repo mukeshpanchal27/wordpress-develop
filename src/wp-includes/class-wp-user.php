@@ -128,8 +128,12 @@ class WP_User {
 	private $site_id = 0;
 
 	/**
+	 * Map of the old user property names to their user meta keys.
+	 *
+	 * Null until the first user object is created.
+	 *
 	 * @since 3.3.0
-	 * @var array
+	 * @var array<string, string>|null
 	 */
 	private static $back_compat_keys;
 
