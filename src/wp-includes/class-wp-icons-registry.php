@@ -586,6 +586,8 @@ class WP_Icons_Registry {
 	 * @return bool True if the icon is registered, false otherwise.
 	 */
 	public function is_registered( $icon_name ) {
+		$this->maybe_register_default_icons();
+
 		return isset( $this->registered_icons[ $icon_name ] );
 	}
 
