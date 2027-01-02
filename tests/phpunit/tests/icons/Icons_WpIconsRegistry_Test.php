@@ -882,4 +882,45 @@ class Icons_WpIconsRegistry_Test extends WP_UnitTestCase {
 			'array'                        => array( array( 'dashicons-admin-post' ) ),
 		);
 	}
+
+	/**
+	 * Tests that the default icons are registered the first time the registry is used.
+	 *
+	 * @dataProvider data_default_icons_registered_on_first_use
+	 *
+	 * @covers ::maybe_register_default_icons
+	 *
+	 * @param string $method Registry method that is called first.
+	 */
+	public function test_default_icons_are_registered_on_first_use( string $method ): void {
+		$this->set_registry_instance( null );
+		$registry = WP_Icons_Registry::get_instance();
+
+		switch ( $method ) {
+			case 'get_registered_icons':
+				$icons = $registry->get_registered_icons();
+				break;
+			case 'get_registered_icons_by_collection':
+				$icons = $registry->get_registered_icons_by_collection( 'core' );
+				break;
+			default:
+				$this->assertTrue( $registry->is_registered( 'core/arrow-left' ), 'The default icon should be registered.' );
+				return;
+		}
+
+		$this->assertContains( 'core/arrow-left', wp_list_pluck( $icons, 'name' ), 'The default icons should be returned.' );
+	}
+
+	/**
+	 * Data provider.
+	 *
+	 * @return array<string, array{0: string}>
+	 */
+	public static function data_default_icons_registered_on_first_use(): array {
+		return array(
+			'get_registered_icons'               => array( 'get_registered_icons' ),
+			'get_registered_icons_by_collection' => array( 'get_registered_icons_by_collection' ),
+			'is_registered'                      => array( 'is_registered' ),
+		);
+	}
 }
