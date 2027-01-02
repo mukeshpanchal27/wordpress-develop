@@ -527,6 +527,8 @@ class WP_Icons_Registry {
 	 * @return array[] Array of arrays containing the registered icon properties.
 	 */
 	public function get_registered_icons( $search = '' ) {
+		$this->maybe_register_default_icons();
+
 		$icons = array();
 
 		foreach ( $this->registered_icons as $icon ) {
