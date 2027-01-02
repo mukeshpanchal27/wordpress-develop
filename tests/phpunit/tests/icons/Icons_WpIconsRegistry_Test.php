@@ -888,9 +888,9 @@ class Icons_WpIconsRegistry_Test extends WP_UnitTestCase {
 	 *
 	 * @ticket 66955
 	 *
-	 * @dataProvider data_default_icons_registered_on_first_use
-	 *
 	 * @covers ::maybe_register_default_icons
+	 *
+	 * @dataProvider data_default_icons_registered_on_first_use
 	 *
 	 * @param string $method Registry method that is called first.
 	 */
