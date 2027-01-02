@@ -914,7 +914,7 @@ class Icons_WpIconsRegistry_Test extends WP_UnitTestCase {
 	}
 
 	/**
-	 * Data provider.
+	 * Data provider for the registry methods that register the default icons on first use.
 	 *
 	 * @return array<string, array{0: string}>
 	 */
