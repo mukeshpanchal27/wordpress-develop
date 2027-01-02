@@ -110,6 +110,8 @@ class WP_Icons_Registry {
 	 * @phpstan-param lowercase-string&non-falsy-string $icon_name
 	 */
 	public function register( $icon_name, $icon_properties ) {
+		$this->maybe_register_default_icons();
+
 		if ( ! isset( $icon_name ) || ! is_string( $icon_name ) ) {
 			_doing_it_wrong(
 				__METHOD__,
