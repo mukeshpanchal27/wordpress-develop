@@ -47,6 +47,14 @@ class WP_Icons_Registry {
 	protected $dashicon_replacements = null;
 
 	/**
+	 * Whether the default icons have been registered.
+	 *
+	 * @since 7.3.0
+	 * @var bool
+	 */
+	private $default_icons_registered = false;
+
+	/**
 	 * Constructor.
 	 *
 	 * WP_Icons_Registry is a singleton class, so keep this protected.
@@ -58,6 +66,24 @@ class WP_Icons_Registry {
 	 * @since 7.0.0
 	 */
 	protected function __construct() {}
+
+	/**
+	 * Registers the default icons the first time the registry is used.
+	 *
+	 * The core icon library has over 200 icons, and most front-end requests use none of
+	 * them. Registering them on first use, rather than on every `init`, avoids that cost.
+	 * They are only registered once the default icon collections exist.
+	 *
+	 * @since 7.3.0
+	 */
+	private function maybe_register_default_icons() {
+		if ( $this->default_icons_registered || ! WP_Icon_Collections_Registry::get_instance()->is_registered( 'core' ) ) {
+			return;
+		}
+
+		$this->default_icons_registered = true;
+		_wp_register_default_icons( $this );
+	}
 
 	/**
 	 * Registers an icon.
