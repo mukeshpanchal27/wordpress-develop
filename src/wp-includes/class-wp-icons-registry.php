@@ -281,6 +281,8 @@ class WP_Icons_Registry {
 	 * @return bool True if the icon was unregistered successfully, false otherwise.
 	 */
 	public function unregister( $icon_name ) {
+		$this->maybe_register_default_icons();
+
 		if ( ! $this->is_registered( $icon_name ) ) {
 			_doing_it_wrong(
 				__METHOD__,
